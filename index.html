@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infografía Interactiva: Personal Recruiter AI</title>
+    <!-- Tailwind CSS para diseño moderno -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        mono: ['Fira Code', 'monospace'],
+                    },
+                    colors: {
+                        brand: '#14b8a6',
+                        streamlit: '#FF4B4B',
+                        fastapi: '#009688',
+                        crew: '#FF6B00'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #0b0f19;
+            color: #f3f4f6;
+        }
+        .glow-blue { box-shadow: 0 0 20px rgba(59, 130, 246, 0.15); }
+        .glow-teal { box-shadow: 0 0 20px rgba(20, 184, 166, 0.15); }
+        .glow-red { box-shadow: 0 0 20px rgba(255, 75, 75, 0.15); }
+        
+        .active-tab {
+            background: linear-gradient(135deg, #0f766e 0%, #0369a1 100%);
+            color: white;
+            border-color: transparent !important;
+        }
+        .active-step {
+            border-color: #14b8a6 !important;
+            background-color: rgba(20, 184, 166, 0.1) !important;
+        }
+        
+        /* Custom scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0f172a; }
+        ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #14b8a6; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between selection:bg-teal-500 selection:text-white">
+
+    <!-- HEADER / HERO -->
+    <header class="border-b border-slate-800 bg-slate-950/80 backdrop-blur sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <div class="bg-gradient-to-tr from-teal-500 to-blue-600 p-2.5 rounded-xl text-white font-bold text-xl shadow-lg glow-teal">
+                    <i class="fas fa-robot"></i>
+                </div>
+                <div>
+                    <h1 class="text-lg font-extrabold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-teal-400 to-blue-400">PERSONAL RECRUITER AI</h1>
+                    <p class="text-xs text-slate-400">Equipo Q# • Universidad Andina del Cusco</p>
+                </div>
+            </div>
+            
+            <!-- Universidad Badges / Info -->
+            <div class="hidden md:flex items-center space-x-4">
+                <span class="px-3 py-1 bg-slate-900 border border-slate-800 text-slate-300 text-xs rounded-full">
+                    IA 2026-I
+                </span>
+                <span class="px-3 py-1 bg-slate-900 border border-slate-800 text-slate-300 text-xs rounded-full">
+                    Sprint 5
+                </span>
+                <span class="px-3 py-1 bg-teal-950/40 border border-teal-800/60 text-teal-300 text-xs rounded-full font-medium">
+                    Metodología CRISP-ML
+                </span>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT CONTAINER -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        
+        <!-- INTRO HERO CARD -->
+        <div class="bg-gradient-to-r from-slate-900 via-slate-950 to-slate-900 border border-slate-800/80 rounded-2xl p-6 md:p-8 mb-8 relative overflow-hidden shadow-2xl">
+            <div class="absolute -top-40 -right-40 w-80 h-80 bg-teal-500/10 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="absolute -bottom-40 -left-40 w-80 h-80 bg-blue-500/10 rounded-full blur-3xl pointer-events-none"></div>
+            
+            <div class="relative z-10 grid grid-cols-1 lg:grid-cols-3 gap-8 items-center">
+                <div class="lg:col-span-2">
+                    <span class="text-xs font-semibold uppercase tracking-widest text-teal-400 bg-teal-950/50 border border-teal-800/40 px-3 py-1 rounded-full">
+                        Infografía de Arquitectura & Pipeline
+                    </span>
+                    <h2 class="text-2xl md:text-4xl font-extrabold text-white mt-3 leading-tight">
+                        Sistema Agéntico Automatizado para <span class="bg-clip-text text-transparent bg-gradient-to-r from-teal-400 via-cyan-300 to-blue-400">Evaluación de CVs</span>
+                    </h2>
+                    <p class="text-slate-300 text-sm md:text-base mt-4 leading-relaxed">
+                        Este reporte interactivo sintetiza el desarrollo e implementación del modelo <strong>Personal Recruiter AI</strong>. Mediante una orquestación multi-agente con CrewAI y Gemini 2.5 flash-lite, el sistema evalúa candidatos de forma objetiva, resolviendo la alta carga operativa y reduciendo los sesgos en la selección inicial de Recursos Humanos.
+                    </p>
+                    
+                    <!-- ENLACES DE ACCESO RÁPIDO AÑADIDOS -->
+                    <div class="mt-6 flex flex-wrap gap-4">
+                        <a href="https://reclutador-ia-frontend.onrender.com/" target="_blank" class="bg-gradient-to-r from-teal-500 to-blue-600 hover:from-teal-400 hover:to-blue-500 text-white font-bold py-2 px-6 rounded-lg shadow-lg glow-teal transition-all flex items-center">
+                            <i class="fas fa-play mr-2"></i> Probar Demo en Vivo
+                        </a>
+                        <a href="https://github.com/Rodrigo8151/Personal_Recruiter_AI-.git" target="_blank" class="bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white font-bold py-2 px-6 rounded-lg transition-all flex items-center">
+                            <i class="fab fa-github mr-2"></i> Ver Código Fuente
+                        </a>
+                    </div>
+
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="bg-slate-900/60 border border-slate-800 p-4 rounded-xl text-center glow-teal">
+                        <div class="text-2xl font-black text-teal-400">≥90%</div>
+                        <div class="text-xs text-slate-400 mt-1">Precisión vs Humano</div>
+                    </div>
+                    <div class="bg-slate-900/60 border border-slate-800 p-4 rounded-xl text-center glow-blue">
+                        <div class="text-2xl font-black text-blue-400"><30s</div>
+                        <div class="text-xs text-slate-400 mt-1">Latencia p/Candidato</div>
+                    </div>
+                    <div class="bg-slate-900/60 border border-slate-800 p-4 rounded-xl text-center glow-red">
+                        <div class="text-2xl font-black text-streamlit">4</div>
+                        <div class="text-xs text-slate-400 mt-1">Agentes de IA</div>
+                    </div>
+                    <div class="bg-slate-900/60 border border-slate-800 p-4 rounded-xl text-center">
+                        <div class="text-2xl font-black text-purple-400">100%</div>
+                        <div class="text-xs text-slate-400 mt-1">Datos en Memoria</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- NAVIGATION TABS -->
+        <div class="flex flex-wrap gap-2 mb-8 bg-slate-950 p-1.5 rounded-xl border border-slate-800">
+            <button onclick="switchTab('dashboard')" id="tab-dashboard" class="active-tab flex-1 min-w-[120px] py-3 px-4 rounded-lg font-semibold text-sm transition-all duration-200 border border-slate-800 flex items-center justify-center space-x-2">
+                <i class="fas fa-columns"></i>
+                <span>Resumen del Proyecto</span>
+            </button>
+            <button onclick="switchTab('agentes')" id="tab-agentes" class="text-slate-400 hover:text-white flex-1 min-w-[120px] py-3 px-4 rounded-lg font-semibold text-sm transition-all duration-200 border border-transparent flex items-center justify-center space-x-2">
+                <i class="fas fa-network-wired"></i>
+                <span>Pipeline de Agentes</span>
+            </button>
+            <button onclick="switchTab('arquitectura')" id="tab-arquitectura" class="text-slate-400 hover:text-white flex-1 min-w-[120px] py-3 px-4 rounded-lg font-semibold text-sm transition-all duration-200 border border-transparent flex items-center justify-center space-x-2">
+                <i class="fas fa-server"></i>
+                <span>Arquitectura & Enlaces</span>
+            </button>
+        </div>
+
+        <!-- SECTION: DASHBOARD (Resumen) -->
+        <div id="section-dashboard" class="space-y-8 animate-fade-in">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- Problema y Solución -->
+                <div class="bg-slate-900 border border-slate-800 p-6 rounded-2xl flex flex-col justify-between">
+                    <div>
+                        <h3 class="text-lg font-bold text-slate-100 flex items-center mb-4">
+                            <span class="w-2.5 h-2.5 bg-red-500 rounded-full mr-2.5"></span>
+                            El Desafío Operativo en RRHH
+                        </h3>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-4">
+                            La criba curricular es lenta, propensa a sesgos inconscientes y agotadora. Los sistemas ATS tradicionales solo buscan palabras clave exactas, ignorando el contexto y descartando buenos candidatos.
+                        </p>
+                        <div class="bg-teal-950/30 p-4 rounded-lg border border-teal-800/50 mt-4 text-xs">
+                            <span class="text-teal-400 font-bold"><i class="fas fa-check-circle mr-1"></i> La Solución (CRISP-ML)</span>
+                            <p class="text-slate-300 mt-2 leading-relaxed">
+                                Un sistema orquestado que entiende el contexto semántico del CV, evalúa objetivamente las competencias, detecta brechas técnicas reales y genera preguntas de entrevista personalizadas antes de la intervención humana.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Equipo Q# -->
+                <div class="bg-slate-900 border border-slate-800 p-6 rounded-2xl flex flex-col justify-between lg:col-span-2">
+                    <div>
+                        <h3 class="text-lg font-bold text-slate-100 flex items-center mb-4">
+                            <span class="w-2.5 h-2.5 bg-blue-400 rounded-full mr-2.5"></span>
+                            Equipo Desarrollador Q#
+                        </h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mt-4">
+                            <!-- Miembro 1 -->
+                            <div class="flex items-center space-x-3 p-3 bg-slate-950/60 rounded-xl border border-slate-800 hover:border-slate-700 transition">
+                                <div class="bg-gradient-to-tr from-blue-500 to-cyan-400 w-10 h-10 rounded-lg flex items-center justify-center text-sm font-bold text-slate-950">MC</div>
+                                <div class="text-xs">
+                                    <p class="font-bold text-slate-200 text-sm">Cardenas, Marco</p>
+                                    <p class="text-slate-500">Ingeniería de Sistemas</p>
+                                </div>
+                            </div>
+                            <!-- Miembro 2 -->
+                            <div class="flex items-center space-x-3 p-3 bg-slate-950/60 rounded-xl border border-slate-800 hover:border-slate-700 transition">
+                                <div class="bg-gradient-to-tr from-purple-500 to-indigo-400 w-10 h-10 rounded-lg flex items-center justify-center text-sm font-bold text-slate-950">JI</div>
+                                <div class="text-xs">
+                                    <p class="font-bold text-slate-200 text-sm">Incarroca, Juan</p>
+                                    <p class="text-slate-500">Ingeniería de Sistemas</p>
+                                </div>
+                            </div>
+                            <!-- Miembro 3 -->
+                            <div class="flex items-center space-x-3 p-3 bg-slate-950/60 rounded-xl border border-slate-800 hover:border-slate-700 transition">
+                                <div class="bg-gradient-to-tr from-teal-400 to-emerald-500 w-10 h-10 rounded-lg flex items-center justify-center text-sm font-bold text-slate-950">RP</div>
+                                <div class="text-xs">
+                                    <p class="font-bold text-slate-200 text-sm">Paucar, Rodrigo</p>
+                                    <p class="text-slate-500">Ingeniería de Sistemas</p>
+                                </div>
+                            </div>
+                            <!-- Miembro 4 -->
+                            <div class="flex items-center space-x-3 p-3 bg-slate-950/60 rounded-xl border border-slate-800 hover:border-slate-700 transition">
+                                <div class="bg-gradient-to-tr from-orange-400 to-red-500 w-10 h-10 rounded-lg flex items-center justify-center text-sm font-bold text-slate-950">JY</div>
+                                <div class="text-xs">
+                                    <p class="font-bold text-slate-200 text-sm">Yupayccana, Jamil</p>
+                                    <p class="text-slate-500">Ingeniería de Sistemas</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stack Tecnológico -->
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6">
+                <h3 class="text-xl font-bold text-slate-100 mb-6 flex items-center">
+                    <i class="fas fa-layer-group text-slate-400 mr-3"></i> Stack Tecnológico Base
+                </h3>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                    <div class="p-4 bg-slate-950 border border-slate-800 rounded-xl text-center">
+                        <i class="fas fa-brain text-3xl text-blue-500 mb-3"></i>
+                        <div class="font-bold text-slate-200 text-sm">Gemini 2.5</div>
+                        <div class="text-xs text-slate-500 mt-1">Flash-Lite API</div>
+                    </div>
+                    <div class="p-4 bg-slate-950 border border-slate-800 rounded-xl text-center">
+                        <i class="fas fa-users-cog text-3xl text-orange-500 mb-3"></i>
+                        <div class="font-bold text-slate-200 text-sm">CrewAI</div>
+                        <div class="text-xs text-slate-500 mt-1">Orquestación Multi-Agente</div>
+                    </div>
+                    <div class="p-4 bg-slate-950 border border-slate-800 rounded-xl text-center">
+                        <i class="fas fa-bolt text-3xl text-teal-500 mb-3"></i>
+                        <div class="font-bold text-slate-200 text-sm">FastAPI</div>
+                        <div class="text-xs text-slate-500 mt-1">Backend Lógico</div>
+                    </div>
+                    <div class="p-4 bg-slate-950 border border-slate-800 rounded-xl text-center">
+                        <i class="fas fa-desktop text-3xl text-red-500 mb-3"></i>
+                        <div class="font-bold text-slate-200 text-sm">Streamlit</div>
+                        <div class="text-xs text-slate-500 mt-1">Frontend UI</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION: PIPELINE DE AGENTES -->
+        <div id="section-agentes" class="space-y-8 hidden animate-fade-in">
+            <div class="bg-slate-900 border border-slate-800 p-6 rounded-2xl">
+                <div class="max-w-3xl">
+                    <h3 class="text-xl font-bold text-slate-100 flex items-center gap-2">
+                        <img src="https://raw.githubusercontent.com/joaomdmoura/crewAI/main/docs/crewai_logo.png" alt="" class="h-6 object-contain filter grayscale brightness-200 opacity-80" onerror="this.style.display='none'"> 
+                        Orquestación CrewAI (Flujo Secuencial)
+                    </h3>
+                    <p class="text-slate-400 text-sm mt-2">
+                        Selecciona cada agente para visualizar su rol en el pipeline. La salida (output) de un agente se convierte en la entrada (context) del siguiente, asegurando un razonamiento estructurado.
+                    </p>
+                </div>
+
+                <!-- Interactive Stepper -->
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-8">
+                    <!-- Step 1 -->
+                    <div onclick="showAgentDetail(1)" id="agent-1" class="agent-step cursor-pointer p-4 bg-teal-950/20 border border-slate-800 rounded-xl transition duration-200 active-step">
+                        <div class="text-xs font-bold text-teal-400 mb-2">AGENTE 01</div>
+                        <h4 class="text-sm font-bold text-white flex items-center"><i class="fas fa-search text-slate-500 mr-2"></i> Analista</h4>
+                        <p class="text-[11px] text-slate-400 mt-1">Análisis de Perfil Base</p>
+                    </div>
+                    <!-- Step 2 -->
+                    <div onclick="showAgentDetail(2)" id="agent-2" class="agent-step cursor-pointer p-4 bg-slate-950 border border-slate-800 rounded-xl transition duration-200 hover:border-slate-600">
+                        <div class="text-xs font-bold text-blue-400 mb-2">AGENTE 02</div>
+                        <h4 class="text-sm font-bold text-white flex items-center"><i class="fas fa-file-contract text-slate-500 mr-2"></i> Evaluador</h4>
+                        <p class="text-[11px] text-slate-400 mt-1">Cálculo de Match y Brechas</p>
+                    </div>
+                    <!-- Step 3 -->
+                    <div onclick="showAgentDetail(3)" id="agent-3" class="agent-step cursor-pointer p-4 bg-slate-950 border border-slate-800 rounded-xl transition duration-200 hover:border-slate-600">
+                        <div class="text-xs font-bold text-purple-400 mb-2">AGENTE 03</div>
+                        <h4 class="text-sm font-bold text-white flex items-center"><i class="fas fa-comments text-slate-500 mr-2"></i> Entrevistador</h4>
+                        <p class="text-[11px] text-slate-400 mt-1">Generación de Preguntas</p>
+                    </div>
+                    <!-- Step 4 -->
+                    <div onclick="showAgentDetail(4)" id="agent-4" class="agent-step cursor-pointer p-4 bg-slate-950 border border-slate-800 rounded-xl transition duration-200 hover:border-slate-600">
+                        <div class="text-xs font-bold text-orange-400 mb-2">AGENTE 04</div>
+                        <h4 class="text-sm font-bold text-white flex items-center"><i class="fas fa-gavel text-slate-500 mr-2"></i> Clasificador</h4>
+                        <p class="text-[11px] text-slate-400 mt-1">Veredicto Final Justificado</p>
+                    </div>
+                </div>
+
+                <!-- Detail Display Panel -->
+                <div class="bg-slate-950 border border-slate-800 rounded-xl p-6 mt-6 flex flex-col md:flex-row gap-6 relative overflow-hidden">
+                    <!-- Contenido Dinámico del Agente -->
+                    <div class="flex-1" id="agent-detail-content">
+                        <!-- Renderizado por JS -->
+                    </div>
+                    
+                    <!-- Consola / Output Mock -->
+                    <div class="flex-1 bg-[#0a0a0a] rounded-lg border border-slate-700 p-4 font-mono text-xs shadow-inner">
+                        <div class="flex gap-2 mb-3 pb-2 border-b border-slate-800">
+                            <div class="w-3 h-3 rounded-full bg-red-500"></div>
+                            <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
+                            <div class="w-3 h-3 rounded-full bg-green-500"></div>
+                            <span class="text-slate-500 ml-2">crewai_execution.log</span>
+                        </div>
+                        <div id="agent-terminal" class="space-y-1.5 h-48 overflow-y-auto pr-2">
+                            <!-- Renderizado por JS -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION: ARQUITECTURA & DESPLIEGUE -->
+        <div id="section-arquitectura" class="space-y-8 hidden animate-fade-in">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                
+                <!-- Explicación del Despliegue -->
+                <div class="bg-slate-900 border border-slate-800 p-6 rounded-2xl">
+                    <h3 class="text-xl font-bold text-white mb-4">Secuencia de Despliegue y Enlaces</h3>
+                    
+                    <!-- ALERTA IMPORTANTE PARA RENDER -->
+                    <div class="bg-yellow-900/30 border border-yellow-700/50 p-4 rounded-xl mb-6 text-sm text-yellow-200">
+                        <i class="fas fa-exclamation-triangle mr-2"></i> <strong>¡Importante para evaluar!</strong> El sistema está alojado en la capa gratuita de Render. Es <strong>estrictamente necesario</strong> abrir primero el Backend y esperar a que cargue, y solo después abrir el Frontend.
+                    </div>
+                    
+                    <div class="space-y-4 relative">
+                        <div class="absolute left-6 top-6 bottom-6 w-0.5 bg-slate-800"></div>
+                        
+                        <!-- Paso 1: Backend -->
+                        <div class="relative pl-14">
+                            <div class="absolute left-0 top-1 w-12 h-12 rounded-full bg-teal-900 border-2 border-teal-500 flex items-center justify-center shadow-[0_0_15px_rgba(20,184,166,0.4)]">
+                                <span class="text-white font-bold text-lg">1</span>
+                            </div>
+                            <h4 class="font-bold text-teal-400 text-lg">Despertar el Backend (FastAPI)</h4>
+                            <p class="text-xs text-slate-400 mt-1 mb-3">Haz clic y espera a que aparezca la interfaz de FastAPI. Esto saca al servidor de IA del modo reposo.</p>
+                            <a href="https://reclutador-ia-backend.onrender.com/" target="_blank" class="inline-flex items-center text-xs font-mono bg-teal-950/50 hover:bg-teal-900 border border-teal-800/60 text-teal-300 py-2 px-4 rounded transition">
+                                <i class="fas fa-external-link-alt mr-2"></i> reclutador-ia-backend.onrender.com
+                            </a>
+                        </div>
+
+                        <!-- Paso 2: Frontend -->
+                        <div class="relative pl-14 mt-8">
+                            <div class="absolute left-0 top-1 w-12 h-12 rounded-full bg-red-900 border-2 border-red-500 flex items-center justify-center shadow-[0_0_15px_rgba(255,75,75,0.4)]">
+                                <span class="text-white font-bold text-lg">2</span>
+                            </div>
+                            <h4 class="font-bold text-red-400 text-lg">Abrir el Frontend (Streamlit)</h4>
+                            <p class="text-xs text-slate-400 mt-1 mb-3">Una vez que el backend haya cargado completamente, abre esta interfaz visual para interactuar y subir CVs.</p>
+                            <a href="https://reclutador-ia-frontend.onrender.com/" target="_blank" class="inline-flex items-center text-xs font-mono bg-red-950/50 hover:bg-red-900 border border-red-800/60 text-red-300 py-2 px-4 rounded transition">
+                                <i class="fas fa-external-link-alt mr-2"></i> reclutador-ia-frontend.onrender.com
+                            </a>
+                        </div>
+
+                        <!-- Paso 3: Repositorio -->
+                        <div class="relative pl-14 mt-8">
+                            <div class="absolute left-0 top-1 w-12 h-12 rounded-full bg-slate-800 border-2 border-slate-500 flex items-center justify-center">
+                                <i class="fab fa-github text-white text-xl"></i>
+                            </div>
+                            <h4 class="font-bold text-white text-lg">Repositorio Oficial</h4>
+                            <p class="text-xs text-slate-400 mt-1 mb-3">Código fuente completo del proyecto, documentación técnica y dependencias.</p>
+                            <a href="https://github.com/Rodrigo8151/Personal_Recruiter_AI-.git" target="_blank" class="inline-flex items-center text-xs font-mono bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-300 py-2 px-4 rounded transition">
+                                <i class="fas fa-code-branch mr-2"></i> Rodrigo8151/Personal_Recruiter_AI-
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Representación Visual del Flujo -->
+                <div class="bg-slate-900 border border-slate-800 p-6 rounded-2xl flex flex-col justify-center relative overflow-hidden">
+                    <div class="absolute inset-0 opacity-10 bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMCIgaGVpZ2h0PSIyMCI+PGNpcmNsZSBjeD0iMiIgY3k9IjIiIHI9IjIiIGZpbGw9IiNmZmYiLz48L3N2Zz4=')]"></div>
+                    
+                    <h3 class="text-sm font-bold text-slate-400 uppercase tracking-widest text-center mb-8 relative z-10">Arquitectura de Red</h3>
+                    
+                    <div class="flex flex-col items-center gap-4 relative z-10">
+                        
+                        <!-- Bloque UI -->
+                        <div class="w-full max-w-xs bg-slate-950 border border-red-500/50 rounded-xl p-4 text-center glow-red relative">
+                            <div class="text-red-400 font-bold mb-1"><i class="fas fa-desktop mr-2"></i> Streamlit (UI)</div>
+                            <div class="text-xs text-slate-500">Puerto: 8501</div>
+                        </div>
+                        
+                        <!-- Flechas -->
+                        <div class="flex flex-col items-center text-slate-600">
+                            <i class="fas fa-arrow-down text-sm"></i>
+                            <span class="text-[10px] bg-slate-800 px-2 py-0.5 rounded-full my-1 text-slate-300">HTTP POST /api/evaluate</span>
+                            <i class="fas fa-arrow-down text-sm"></i>
+                        </div>
+
+                        <!-- Bloque Backend -->
+                        <div class="w-full max-w-xs bg-slate-950 border border-teal-500/50 rounded-xl p-4 text-center glow-teal relative">
+                            <div class="text-teal-400 font-bold mb-1"><i class="fas fa-server mr-2"></i> FastAPI (Core)</div>
+                            <div class="text-xs text-slate-500">Puerto: 8000</div>
+                            <div class="flex justify-center gap-2 mt-3">
+                                <span class="bg-slate-800 text-[10px] px-2 py-1 rounded text-slate-300">pdfplumber</span>
+                                <span class="bg-orange-900/50 text-[10px] px-2 py-1 rounded text-orange-300 border border-orange-500/30">CrewAI</span>
+                            </div>
+                        </div>
+
+                        <!-- Flechas a LLM -->
+                        <div class="flex flex-col items-center text-slate-600">
+                            <i class="fas fa-arrow-down text-sm"></i>
+                            <span class="text-[10px] bg-slate-800 px-2 py-0.5 rounded-full my-1 text-slate-300">API Calls</span>
+                        </div>
+                        
+                        <!-- Bloque LLM -->
+                        <div class="w-full max-w-xs bg-slate-950 border border-blue-500/50 rounded-xl p-4 text-center glow-blue">
+                            <div class="text-blue-400 font-bold mb-1"><i class="fas fa-cloud mr-2"></i> Google Gemini</div>
+                            <div class="text-xs text-slate-500">2.5 Flash-Lite LLM</div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="border-t border-slate-800/60 py-6 mt-12 bg-slate-950">
+        <div class="max-w-7xl mx-auto px-4 flex flex-col md:flex-row justify-between items-center text-xs text-slate-500">
+            <p>Desarrollado para el proyecto: "IA_2026-I_EquipoQ#_Paper_Sprint 5.pdf"</p>
+            <p class="mt-2 md:mt-0">Diseño Interactivo & Arquitectura Desacoplada</p>
+        </div>
+    </footer>
+
+    <!-- LOGIC JAVASCRIPT -->
+    <script>
+        // Data de los Agentes para el interactivo
+        const agentData = {
+            1: {
+                title: "Analista de Perfil",
+                role: "Experto en requerimientos de RRHH.",
+                goal: "Extraer y estructurar habilidades duras, blandas y experiencia base desde la descripción del puesto.",
+                logs: [
+                    "> Inicializando Agente Analista...",
+                    "> Leyendo descripción del cargo (Job Description).",
+                    "> Extrayendo habilidades técnicas (Python, AWS, Scrum).",
+                    "> Definiendo años de experiencia mínimos (3 años).",
+                    "<span class='text-teal-400'>> SALIDA GENERADA: Perfil estructurado (JSON).</span>"
+                ],
+                color: "teal"
+            },
+            2: {
+                title: "Evaluador de CV",
+                role: "Analista técnico de coincidencias.",
+                goal: "Contrastar el CV (parseado con pdfplumber) contra el perfil extraído. Calcular % de Match.",
+                logs: [
+                    "> Recibiendo Perfil Base y Texto del CV.",
+                    "> Ejecutando comparación semántica vectorial...",
+                    "<span class='text-blue-400'>> Match técnico: 90%.</span>",
+                    "<span class='text-yellow-400'>> Alerta: Brecha identificada en 'Arquitectura Cloud'.</span>",
+                    "<span class='text-teal-400'>> SALIDA GENERADA: Reporte de evaluación y puntaje.</span>"
+                ],
+                color: "blue"
+            },
+            3: {
+                title: "Entrevistador",
+                role: "Reclutador Senior y Psicólogo.",
+                goal: "Generar 4 preguntas dinámicas enfocadas específicamente en las debilidades o áreas grises del CV detectadas.",
+                logs: [
+                    "> Leyendo reporte de brechas del Agente 2...",
+                    "> Brecha 1: Cloud. Generando pregunta técnica...",
+                    "> Adaptabilidad requerida. Generando pregunta situacional...",
+                    "<span class='text-purple-400'>> P1: ¿Cómo abordarías un despliegue en AWS?</span>",
+                    "<span class='text-purple-400'>> P2: Cuéntame de un bloqueo en Scrum que superaste.</span>",
+                    "<span class='text-teal-400'>> SALIDA GENERADA: Set de 4 preguntas personalizadas.</span>"
+                ],
+                color: "purple"
+            },
+            4: {
+                title: "Clasificador",
+                role: "Jefe de Contratación.",
+                goal: "Tomar todo el historial (Score, Brechas, Preguntas) y emitir un veredicto definitivo (Apto / No Apto) con justificación.",
+                logs: [
+                    "> Analizando contexto global de la evaluación...",
+                    "> Verificando umbral de aceptación (Umbral: 85%). Score actual: 90%.",
+                    "> Ponderando impacto de la brecha en Cloud (Nivel: Intermedio).",
+                    "<span class='text-green-400 font-bold'>> VEREDICTO FINAL: APTO PARA ENTREVISTA.</span>",
+                    "> Escribiendo justificación final para el equipo humano.",
+                    "<span class='text-teal-400'>> SALIDA GENERADA: Veredicto Cualitativo Final. Flujo terminado.</span>"
+                ],
+                color: "orange"
+            }
+        };
+
+        // Tabs Logic
+        function switchTab(tabName) {
+            // Hide all sections
+            document.querySelectorAll('[id^="section-"]').forEach(el => {
+                el.classList.add('hidden');
+                el.classList.remove('animate-fade-in');
+            });
+            // Show target section
+            const target = document.getElementById('section-' + tabName);
+            target.classList.remove('hidden');
+            // Trigger reflow to restart animation
+            void target.offsetWidth; 
+            target.classList.add('animate-fade-in');
+
+            // Reset tab buttons style
+            document.querySelectorAll('[id^="tab-"]').forEach(el => {
+                el.classList.remove('active-tab');
+                el.classList.add('text-slate-400');
+                el.classList.remove('border-slate-800');
+                el.classList.add('border-transparent');
+            });
+            
+            // Set active tab style
+            const activeBtn = document.getElementById('tab-' + tabName);
+            activeBtn.classList.add('active-tab', 'border-slate-800');
+            activeBtn.classList.remove('text-slate-400', 'hover:text-white', 'border-transparent');
+        }
+
+        // Agent Pipeline Logic
+        function showAgentDetail(step) {
+            // Reset active styles
+            document.querySelectorAll('.agent-step').forEach(el => {
+                el.classList.remove('active-step');
+                el.style.backgroundColor = '';
+            });
+            
+            // Set new active style
+            const activeStep = document.getElementById('agent-' + step);
+            activeStep.classList.add('active-step');
+            
+            const data = agentData[step];
+            
+            // Color mapping for active states
+            const colorMap = {
+                'teal': 'rgba(20, 184, 166, 0.1)',
+                'blue': 'rgba(59, 130, 246, 0.1)',
+                'purple': 'rgba(168, 85, 247, 0.1)',
+                'orange': 'rgba(249, 115, 22, 0.1)'
+            };
+            activeStep.style.backgroundColor = colorMap[data.color];
+
+            // Update content panel
+            const contentHtml = `
+                <div class="text-${data.color}-400 font-bold text-sm uppercase tracking-widest mb-1">Paso 0${step}</div>
+                <h4 class="text-2xl font-bold text-white mb-4">${data.title}</h4>
+                <div class="bg-slate-900 border border-slate-800 p-3 rounded-lg mb-4">
+                    <span class="text-xs text-slate-500 block mb-1">Rol en CrewAI:</span>
+                    <span class="text-sm text-slate-300 font-medium">${data.role}</span>
+                </div>
+                <p class="text-slate-400 text-sm leading-relaxed">
+                    <strong>Objetivo:</strong> ${data.goal}
+                </p>
+            `;
+            document.getElementById('agent-detail-content').innerHTML = contentHtml;
+
+            // Update terminal logs with slight delay for effect
+            const terminal = document.getElementById('agent-terminal');
+            terminal.innerHTML = '';
+            
+            data.logs.forEach((log, index) => {
+                setTimeout(() => {
+                    const p = document.createElement('p');
+                    p.className = 'text-slate-400 mb-1 leading-tight';
+                    p.innerHTML = log;
+                    terminal.appendChild(p);
+                    terminal.scrollTop = terminal.scrollHeight; // auto scroll
+                }, index * 200); // 200ms delay between lines
+            });
+        }
+
+        // Initialize first agent
+        document.addEventListener('DOMContentLoaded', () => {
+            showAgentDetail(1);
+        });
+    </script>
+    
+    <style>
+        .animate-fade-in {
+            animation: fadeIn 0.4s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</body>
+</html>
